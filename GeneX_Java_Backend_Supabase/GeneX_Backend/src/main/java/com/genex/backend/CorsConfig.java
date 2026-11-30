@@ -19,7 +19,8 @@ public class CorsConfig {
                         "http://127.0.0.1:*",
                         "http://*.netlify.app",
                         "https://*.netlify.app",
-                        "https://genex-frontend-new.onrender.com"
+                        "https://genex-frontend-new.onrender.com",
+                        "https://genex-1-depm.onrender.com"
                     )
                     .allowedMethods("GET", "POST", "DELETE", "OPTIONS")
                     .allowedHeaders("*");
