@@ -6,7 +6,7 @@
 (function () {
   'use strict';
 
-    const API_BASE = 'https://genex-2.onrender.com/api/analyses';
+  const API_BASE = 'https://genex-1-depm.onrender.com/api/analyses';
 
   const STORAGE_KEY = 'genex_analysis_records_v1';
   const ACTIVE_ID_KEY = 'genex_active_analysis_id';
