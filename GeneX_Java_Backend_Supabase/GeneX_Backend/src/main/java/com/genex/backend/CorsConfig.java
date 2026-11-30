@@ -1,4 +1,3 @@
-
 package com.genex.backend;
 
 import org.springframework.context.annotation.Bean;
@@ -20,7 +19,8 @@ public class CorsConfig {
                         "http://*.netlify.app",
                         "https://*.netlify.app",
                         "https://genex-frontend-new.onrender.com",
-                        "https://genex-1-depm.onrender.com"
+                        "https://genex-2.onrender.com",
+                        "https://*.onrender.com"
                     )
                     .allowedMethods("GET", "POST", "DELETE", "OPTIONS")
                     .allowedHeaders("*");
