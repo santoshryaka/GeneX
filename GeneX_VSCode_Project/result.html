@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeneX | Clinical Analysis &amp; Mutation Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Clinical Status Bar -->
+  <div class="clinical-statusbar">
+    <div class="statusbar-inner">
+      <div class="statusbar-group">
+        <span class="status-indicator">
+          <span class="status-dot" aria-hidden="true"></span>
+          Clinical Lab Report View
+        </span>
+        <span class="statusbar-meta">PRINT-READY REPORT TEMPLATE</span>
+      </div>
+      <div class="statusbar-group">
+        <span class="statusbar-meta">ALIGNMENT: GLOBAL PAIRWISE</span>
+        <span class="statusbar-meta">TRANSLATION: NCBI STANDARD</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15c6.667-6 13.333 0 20-6"></path>
+            <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"></path>
+            <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"></path>
+            <path d="M17 6l-2.5-2.5"></path>
+            <path d="M14 8l-1-1"></path>
+            <path d="M7 18l2.5 2.5"></path>
+            <path d="M3.5 14.5l.5.5"></path>
+            <path d="M20 9l.5.5"></path>
+            <path d="M6.5 12.5l1 1"></path>
+            <path d="M16.5 10.5l1 1"></path>
+            <path d="M10 16l1.5 1.5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">GeneX</span>
+          <span class="brand-subtitle">DNA Sequence Analysis &amp; Mutation Detection</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+          Sequence Workbench
+        </a>
+        <a href="result.html" class="nav-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Analysis Report
+        </a>
+        <a href="history.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          Analysis Archive
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container" id="resultReport">
+    <!-- Report Header -->
+    <section class="report-header-card" aria-label="Report Metadata">
+      <div>
+        <div class="report-meta-badges">
+          <span class="report-id-badge" id="reportIdBadge">GX-2026-1042</span>
+          <span class="report-timestamp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+            <span id="reportTimestamp">Nov 27, 2026</span>
+          </span>
+        </div>
+        <h1 class="page-title" id="reportSpecimenName">Loading Specimen Report...</h1>
+      </div>
+
+      <div class="report-actions">
+        <button type="button" class="btn btn-secondary" id="printReportBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print / Export PDF
+        </button>
+        <a href="index.html" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          New Analysis
+        </a>
+      </div>
+    </section>
+
+    <!-- 4 KPI Summary Cards -->
+    <section class="kpi-grid" aria-label="Key Sequence Metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Sample Length</div>
+        <div class="kpi-value" id="kpiLength">0 bp</div>
+        <div class="kpi-sub" id="kpiLengthSub">Ref: 0 bp</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">GC Composition</div>
+        <div class="kpi-value" id="kpiGc">0.0%</div>
+        <div class="kpi-sub" id="kpiGcSub">AT Content: 0.0%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Mutations Detected</div>
+        <div class="kpi-value" id="kpiMutations">0</div>
+        <div class="kpi-sub" id="kpiMutationsSub">Variants logged</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Predicted Protein</div>
+        <div class="kpi-value" id="kpiProtein">0 aa</div>
+        <div class="kpi-sub" id="kpiProteinSub">ORF translation</div>
+      </div>
+    </section>
+
+    <!-- Nucleotide Composition + Codon Detection -->
+    <div class="analysis-split-grid">
+      <!-- Nucleotide Composition Panel -->
+      <section class="panel" aria-label="Nucleotide Composition">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </span>
+            <div>
+              <h2 class="panel-title">Nucleotide Composition</h2>
+              <p class="panel-subtitle">Sample base distribution and GC-to-AT ratio</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="composition-layout">
+            <div class="nt-bars-list">
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta">
+                  <span class="nt-bar-name"><span class="nt-swatch a"></span>Adenine (A)</span>
+                  <span class="nt-bar-counts" id="countA">0 bp (0.0%)</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill a" id="barA"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta">
+                  <span class="nt-bar-name"><span class="nt-swatch t"></span>Thymine (T)</span>
+                  <span class="nt-bar-counts" id="countT">0 bp (0.0%)</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill t" id="barT"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta">
+                  <span class="nt-bar-name"><span class="nt-swatch g"></span>Guanine (G)</span>
+                  <span class="nt-bar-counts" id="countG">0 bp (0.0%)</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill g" id="barG"></div></div>
+              </div>
+              <div class="nt-bar-item">
+                <div class="nt-bar-meta">
+                  <span class="nt-bar-name"><span class="nt-swatch c"></span>Cytosine (C)</span>
+                  <span class="nt-bar-counts" id="countC">0 bp (0.0%)</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill c" id="barC"></div></div>
+              </div>
+            </div>
+
+            <div class="gauge-card">
+              <div class="gauge-svg-wrap">
+                <svg class="gauge-svg" viewBox="0 0 136 136" aria-hidden="true">
+                  <circle class="gauge-track" cx="68" cy="68" r="54"></circle>
+                  <circle class="gauge-arc" id="gcGaugeArc" cx="68" cy="68" r="54"></circle>
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-pct" id="gcGaugePct">0.0%</span>
+                  <span class="gauge-label">GC Ratio</span>
+                </div>
+              </div>
+              <div class="gauge-legend">
+                <span id="gaugeGcLegend">GC 0.0%</span>
+                <span id="gaugeAtLegend">AT 0.0%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Codon Detection Panel -->
+      <section class="panel" aria-label="Codon Detection">
+        <div class="panel-header">
+          <div class="panel-title-group">
+            <span class="panel-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </span>
+            <div>
+              <h2 class="panel-title">Codon Detection</h2>
+              <p class="panel-subtitle">1-based start and stop codon coordinates</p>
+            </div>
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="codon-group">
+            <h3 class="codon-group-title">Start Codons (ATG)</h3>
+            <div class="codon-badge-list" id="startCodonList"></div>
+          </div>
+          <div class="codon-group">
+            <h3 class="codon-group-title">Stop Codons (TAA, TAG, TGA)</h3>
+            <div class="codon-badge-list" id="stopCodonList"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Complementary DNA & Sequence Comparison Panel -->
+    <section class="panel" aria-label="Complementary DNA and Sequence Comparison">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </span>
+          <div>
+            <h2 class="panel-title">Complementary DNA &amp; Sequence Comparison</h2>
+            <p class="panel-subtitle">Color-coded nucleotide strands with outlined variant positions on Sample DNA</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="strand-viewer-list">
+          <div class="strand-block">
+            <div class="strand-block-head">
+              <span class="strand-block-label">Reference Strand <span class="strand-tag">5' -&gt; 3'</span></span>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" id="copyRefBtn">Copy Sequence</button>
+            </div>
+            <div class="strand-bases" id="refStrandView"></div>
+          </div>
+
+          <div class="strand-block">
+            <div class="strand-block-head">
+              <span class="strand-block-label">Complementary Strand <span class="strand-tag">3' -&gt; 5'</span></span>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" id="copyCompBtn">Copy Sequence</button>
+            </div>
+            <div class="strand-bases" id="compStrandView"></div>
+          </div>
+
+          <div class="strand-block">
+            <div class="strand-block-head">
+              <span class="strand-block-label">Sample Strand <span class="strand-tag">5' -&gt; 3'</span></span>
+              <button type="button" class="btn btn-secondary btn-sm copy-btn" id="copySampleBtn">Copy Sequence</button>
+            </div>
+            <div class="strand-bases" id="sampleStrandView"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mutation Detection Log Table -->
+    <section class="panel" aria-label="Mutation Detection Log">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+          </span>
+          <div>
+            <h2 class="panel-title">Mutation Detection Log</h2>
+            <p class="panel-subtitle">Classified variants from pairwise alignment</p>
+          </div>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter Mutations by Type">
+          <button type="button" class="filter-pill active" data-mutation-filter="All">All</button>
+          <button type="button" class="filter-pill" data-mutation-filter="Substitution">Substitution</button>
+          <button type="button" class="filter-pill" data-mutation-filter="Insertion">Insertion</button>
+          <button type="button" class="filter-pill" data-mutation-filter="Deletion">Deletion</button>
+        </div>
+      </div>
+      <div class="table-responsive">
+        <table class="clinical-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Position</th>
+              <th>Mutation Type</th>
+              <th>Reference Base</th>
+              <th>Sample Base</th>
+              <th>Change Notation</th>
+            </tr>
+          </thead>
+          <tbody id="mutationTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Protein Sequence Prediction Panel -->
+    <section class="panel" aria-label="Protein Sequence Prediction">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <span class="panel-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="6" cy="12" r="3"></circle>
+              <circle cx="18" cy="6" r="3"></circle>
+              <circle cx="18" cy="18" r="3"></circle>
+              <line x1="8.7" y1="10.7" x2="15.3" y2="7.3"></line>
+              <line x1="8.7" y1="13.3" x2="15.3" y2="16.7"></line>
+            </svg>
+          </span>
+          <div>
+            <h2 class="panel-title">Protein Sequence Prediction</h2>
+            <p class="panel-subtitle">Transcribed mRNA (5'-&gt;3') and translated amino-acid polypeptide chain</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm copy-btn" id="copyProteinBtn">Copy Protein</button>
+      </div>
+      <div class="panel-body">
+        <h3 class="codon-group-title">Transcribed mRNA Sequence (5' -&gt; 3')</h3>
+        <div class="mrna-box" id="mrnaSequenceView"></div>
+
+        <h3 class="codon-group-title">Translated Amino-Acid Sequence</h3>
+        <div class="protein-chain" id="proteinChainView"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <footer class="clinical-footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        <strong>Academic Disclaimer:</strong> GeneX is an educational bioinformatics tool developed for sequence comparison and algorithm demonstration only. It is not validated for clinical diagnostic use and does not perform medical diagnosis.
+      </div>
+      <div>GeneX Clinical Bioinformatics Workbench</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

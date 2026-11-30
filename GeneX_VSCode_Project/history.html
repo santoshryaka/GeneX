@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GeneX | Saved Analysis Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Top Clinical Status Bar -->
+  <div class="clinical-statusbar">
+    <div class="statusbar-inner">
+      <div class="statusbar-group">
+        <span class="status-indicator">
+          <span class="status-dot" aria-hidden="true"></span>
+          Specimen Repository Online
+        </span>
+        <span class="statusbar-meta">PERSISTENT ARCHIVE INDEX</span>
+      </div>
+      <div class="statusbar-group">
+        <span class="statusbar-meta">RETENTION: LOCAL + SPRING JPA READY</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand-link">
+        <span class="brand-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 15c6.667-6 13.333 0 20-6"></path>
+            <path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"></path>
+            <path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"></path>
+            <path d="M17 6l-2.5-2.5"></path>
+            <path d="M14 8l-1-1"></path>
+            <path d="M7 18l2.5 2.5"></path>
+            <path d="M3.5 14.5l.5.5"></path>
+            <path d="M20 9l.5.5"></path>
+            <path d="M6.5 12.5l1 1"></path>
+            <path d="M16.5 10.5l1 1"></path>
+            <path d="M10 16l1.5 1.5"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">GeneX</span>
+          <span class="brand-subtitle">DNA Sequence Analysis &amp; Mutation Detection</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <line x1="9" y1="3" x2="9" y2="21"></line>
+          </svg>
+          Sequence Workbench
+        </a>
+        <a href="result.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+          </svg>
+          Analysis Report
+        </a>
+        <a href="history.html" class="nav-link active" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          Analysis Archive
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div class="page-header">
+      <div>
+        <div class="page-kicker">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          Saved Analysis Archive
+        </div>
+        <h1 class="page-title">Historical Specimen &amp; Variant Records</h1>
+        <p class="page-description">
+          Browse, search, and audit previously executed DNA sequence comparisons and open full diagnostic reports.
+        </p>
+      </div>
+
+      <a href="index.html" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        New Sequence Run
+      </a>
+    </div>
+
+    <!-- Top Summary Metrics -->
+    <section class="archive-metrics-grid" aria-label="Archive Summary Metrics">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Records</div>
+        <div class="kpi-value" id="metricTotalRecords">0</div>
+        <div class="kpi-sub">Archived specimen runs</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Average GC%</div>
+        <div class="kpi-value" id="metricAvgGc">0.0%</div>
+        <div class="kpi-sub">Across all saved specimens</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Mutations Logged</div>
+        <div class="kpi-value" id="metricTotalMutations">0</div>
+        <div class="kpi-sub">Cumulative variant calls</div>
+      </div>
+    </section>
+
+    <!-- Archive Table Panel -->
+    <section class="panel" aria-label="Analysis Records Table">
+      <div class="panel-header">
+        <div class="archive-toolbar" style="width: 100%;">
+          <div class="search-input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label for="historySearchInput" class="sr-only">Search by Specimen Name or Record ID</label>
+            <input
+              type="search"
+              id="historySearchInput"
+              class="search-input"
+              placeholder="Search by Specimen Name or Record ID..."
+            >
+          </div>
+
+          <div>
+            <label for="historyStatusFilter" class="sr-only">Filter by Mutation Status</label>
+            <select id="historyStatusFilter" class="select-filter">
+              <option value="all">All Statuses</option>
+              <option value="mutations">Mutations Found</option>
+              <option value="clean">No Mutations</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="clinical-table">
+          <thead>
+            <tr>
+              <th>Record ID</th>
+              <th>Specimen Name</th>
+              <th>Date &amp; Time</th>
+              <th>Length (bp)</th>
+              <th>GC%</th>
+              <th>Mutation Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="historyTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <footer class="clinical-footer">
+    <div class="footer-inner">
+      <div class="footer-disclaimer">
+        <strong>Academic Disclaimer:</strong> GeneX is an educational bioinformatics tool developed for sequence comparison and algorithm demonstration only. It is not validated for clinical diagnostic use and does not perform medical diagnosis.
+      </div>
+      <div>GeneX Clinical Bioinformatics Workbench</div>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
