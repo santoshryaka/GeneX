@@ -9,6 +9,7 @@
   const API_BASE = 'https://genex-23iy.onrender.com/api/analyses';
 
   const STORAGE_KEY = 'genex_analysis_records_v1';
+  const ACTIVE_ID_KEY = 'genex_active_analysis_id';
 
   /* ------------------------------------------------------------------------
      Standard Genetic Code (RNA Codon -> 3-Letter Amino Acid)
@@ -545,6 +546,8 @@ form.addEventListener('submit', async function (event) {
 
     showToast('Analysis saved successfully!');
 
+    try { localStorage.setItem(ACTIVE_ID_KEY, data.id); } catch (e) { /* ignore */ }
+
     window.location.href =
       'result.html?id=' + encodeURIComponent(data.id);
 
@@ -565,11 +568,29 @@ form.addEventListener('submit', async function (event) {
     if (!reportRoot) return;
 
     const params = new URLSearchParams(window.location.search);
-    const recordId = params.get('id');
+    let recordId = params.get('id');
+    const idFromUrl = !!recordId;
+
+    // Opened from the menu without an ID: show the last viewed analysis,
+    // or else the newest one saved in the database.
     if (!recordId) {
-  reportRoot.textContent = 'Analysis ID is missing.';
-  return;
-}
+      try { recordId = localStorage.getItem(ACTIVE_ID_KEY); } catch (e) { recordId = null; }
+    }
+    if (!recordId) {
+      try {
+        const listResponse = await fetch(API_BASE);
+        if (listResponse.ok) {
+          const all = await listResponse.json();
+          if (Array.isArray(all) && all.length > 0) recordId = all[0].id;
+        }
+      } catch (e) {
+        console.error('Database error:', e);
+      }
+    }
+    if (!recordId) {
+      reportRoot.innerHTML = 'No analysis to show yet. <a href="index.html">Run a new analysis</a> or open one from <a href="history.html">History</a>.';
+      return;
+    }
     let record;
 
 try {
@@ -578,10 +599,17 @@ try {
   );
 
   if (!response.ok) {
+    // A remembered ID may belong to a deleted analysis: forget it and show the newest.
+    if (!idFromUrl && response.status === 404) {
+      try { localStorage.removeItem(ACTIVE_ID_KEY); } catch (e) { /* ignore */ }
+      window.location.reload();
+      return;
+    }
     throw new Error('Analysis not found in database.');
   }
 
   record = await response.json();
+  try { localStorage.setItem(ACTIVE_ID_KEY, record.id); } catch (e) { /* ignore */ }
 
 } catch (error) {
   console.error('Database error:', error);
